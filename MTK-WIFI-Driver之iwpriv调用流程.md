@@ -7,107 +7,15 @@ MTK平台wifi驱动位置：\connectivity\wlan\core\gen2\
 2、在 gl_wext.c 文件里面
 /* NOTE: name in iwpriv_args only have 16 bytes */
 static const struct iw_priv_args rIwPrivTable[] = { // 我们的是这个
-	{IOCTL_SET_INT, IW_PRIV_TYPE_INT | IW_PRIV_SIZE_FIXED | 1, 0, ""},
-	{IOCTL_GET_INT, 0, IW_PRIV_TYPE_INT | IW_PRIV_SIZE_FIXED | 1, ""},
-	{IOCTL_SET_INT, IW_PRIV_TYPE_INT | IW_PRIV_SIZE_FIXED | 3, 0, ""},
-	{IOCTL_GET_INT, 0, IW_PRIV_TYPE_INT | IW_PRIV_SIZE_FIXED | 3, ""},
-	{IOCTL_SET_INT, IW_PRIV_TYPE_INT | IW_PRIV_SIZE_FIXED | 2, 0, ""},
-
-	{IOCTL_GET_INT, IW_PRIV_TYPE_INT | IW_PRIV_SIZE_FIXED | 2, IW_PRIV_TYPE_INT | IW_PRIV_SIZE_FIXED | 1, ""},
-	{IOCTL_GET_INT, IW_PRIV_TYPE_INT | IW_PRIV_SIZE_FIXED | 1, IW_PRIV_TYPE_INT | IW_PRIV_SIZE_FIXED | 1, ""},
-
+        截取部分关键内容
 	{IOCTL_SET_INTS, IW_PRIV_TYPE_INT | 4, 0, ""}, // 注意这个 会被iwpriv wlan0 set_txpower 0 0 0 1调用
 	{IOCTL_GET_INT, 0, IW_PRIV_TYPE_INT | 50, ""},
-	{IOCTL_GET_INT, 0, IW_PRIV_TYPE_CHAR | 16, ""},
-
-	{IOCTL_SET_STRING, IW_PRIV_TYPE_CHAR | 512, 0, ""},
-
-	{IOCTL_GET_STRING, IW_PRIV_TYPE_CHAR | 128, IW_PRIV_TYPE_CHAR | 512, ""},
-
-	/* added for set_oid and get_oid */
-	{IOCTL_SET_STRUCT, 256, 0, ""},
-	{IOCTL_GET_STRUCT, 0, 256, ""},
-
-	{IOCTL_GET_DRIVER, IW_PRIV_TYPE_CHAR | 2000, IW_PRIV_TYPE_CHAR |
-		2000, "driver"},
-
-	/* sub-ioctl definitions */
-#if 0
-	{PRIV_CMD_REG_DOMAIN, IW_PRIV_TYPE_INT | IW_PRIV_SIZE_FIXED | 1, 0, "set_reg_domain"},
-	{PRIV_CMD_REG_DOMAIN, 0, IW_PRIV_TYPE_INT | IW_PRIV_SIZE_FIXED | 1, "get_reg_domain"},
-#endif
-
-#if CFG_TCP_IP_CHKSUM_OFFLOAD
-	{PRIV_CMD_CSUM_OFFLOAD, IW_PRIV_TYPE_INT | IW_PRIV_SIZE_FIXED | 1, 0, "set_tcp_csum"},
-#endif /* CFG_TCP_IP_CHKSUM_OFFLOAD */
-
-	{PRIV_CMD_POWER_MODE, IW_PRIV_TYPE_INT | IW_PRIV_SIZE_FIXED | 1, 0, "set_power_mode"},
-	{PRIV_CMD_POWER_MODE, 0, IW_PRIV_TYPE_INT | IW_PRIV_SIZE_FIXED | 1, "get_power_mode"},
-
-	{PRIV_CMD_WMM_PS, IW_PRIV_TYPE_INT | IW_PRIV_SIZE_FIXED | 3, 0, "set_wmm_ps"},
-
-	{PRIV_CMD_TEST_MODE, IW_PRIV_TYPE_INT | IW_PRIV_SIZE_FIXED | 1, 0, "set_test_mode"},
-	{PRIV_CMD_TEST_CMD, IW_PRIV_TYPE_INT | IW_PRIV_SIZE_FIXED | 2, 0, "set_test_cmd"},
-	{PRIV_CMD_TEST_CMD, IW_PRIV_TYPE_INT | IW_PRIV_SIZE_FIXED | 2, IW_PRIV_TYPE_INT | IW_PRIV_SIZE_FIXED | 1,
-	 "get_test_result"},
-#if CFG_SUPPORT_PRIV_MCR_RW
-	{PRIV_CMD_ACCESS_MCR, IW_PRIV_TYPE_INT | IW_PRIV_SIZE_FIXED | 2, 0, "set_mcr"},
-	{PRIV_CMD_ACCESS_MCR, IW_PRIV_TYPE_INT | IW_PRIV_SIZE_FIXED | 1, IW_PRIV_TYPE_INT | IW_PRIV_SIZE_FIXED | 1,
-	 "get_mcr"},
-#endif
-	{PRIV_CMD_SW_CTRL, IW_PRIV_TYPE_INT | IW_PRIV_SIZE_FIXED | 2, 0, "set_sw_ctrl"},
-	{PRIV_CMD_SW_CTRL, IW_PRIV_TYPE_INT | IW_PRIV_SIZE_FIXED | 1, IW_PRIV_TYPE_INT | IW_PRIV_SIZE_FIXED | 1,
-	 "get_sw_ctrl"},
-
-#if CFG_SUPPORT_BCM && CFG_SUPPORT_BCM_BWCS
-	{PRIV_CUSTOM_BWCS_CMD, IW_PRIV_TYPE_INT | IW_PRIV_SIZE_FIXED | 1, 0, "set_bwcs"},
-	/* GET STRUCT sub-ioctls commands */
-	{PRIV_CUSTOM_BWCS_CMD, IW_PRIV_TYPE_INT | IW_PRIV_SIZE_FIXED | 1, IW_PRIV_TYPE_INT | IW_PRIV_SIZE_FIXED | 1,
-	 "get_bwcs"},
-#endif
-
-	/* SET STRUCT sub-ioctls commands */
-	{PRIV_CMD_OID, 256, 0, "set_oid"},
-	/* GET STRUCT sub-ioctls commands */
-	{PRIV_CMD_OID, 0, 256, "get_oid"},
-
-	{PRIV_CMD_BAND_CONFIG, IW_PRIV_TYPE_INT | IW_PRIV_SIZE_FIXED | 1, 0, "set_band"},
-	{PRIV_CMD_BAND_CONFIG, 0, IW_PRIV_TYPE_INT | IW_PRIV_SIZE_FIXED | 1, "get_band"},
-
 	{PRIV_CMD_SET_TX_POWER, IW_PRIV_TYPE_INT | 4, 0, "set_txpower"}, // 设置tx power: ioctl编号25 类型是int
-	{PRIV_CMD_GET_CH_LIST, 0, IW_PRIV_TYPE_INT | 50, "get_ch_list"},
-	{PRIV_CMD_DUMP_MEM, IW_PRIV_TYPE_INT | IW_PRIV_SIZE_FIXED | 2, IW_PRIV_TYPE_INT | IW_PRIV_SIZE_FIXED | 1,
-	 "get_mem"},
-
-#if CFG_ENABLE_WIFI_DIRECT
-	{PRIV_CMD_P2P_MODE, IW_PRIV_TYPE_INT | IW_PRIV_SIZE_FIXED | 2, 0, "set_p2p_mode"},
-#endif
-	{PRIV_CMD_GET_BUILD_DATE_CODE, 0, IW_PRIV_TYPE_CHAR | 16, "get_date_code"},
-	{PRIV_CMD_GET_DEBUG_CODE, 0, IW_PRIV_TYPE_CHAR | 16, "get_dbg_code"},
-	/* handle any command with many input parameters */
-	{PRIV_CMD_OTHER, IW_PRIV_TYPE_CHAR | 512, 0, "set_str_cmd"},
-
-	{PRIV_CMD_DUMP_DRIVER, IW_PRIV_TYPE_CHAR | 128, IW_PRIV_TYPE_CHAR | 512, "dump_driver"},
-
-	{PRIV_CMD_WFD_DEBUG_CODE, IW_PRIV_TYPE_INT | IW_PRIV_SIZE_FIXED | 2, 0, "set_wfd_dbg_code"},
 };
 
 static const iw_handler rIwPrivHandler[] = {
-	[IOCTL_SET_INT - SIOCIWFIRSTPRIV] = priv_set_int,
-	[IOCTL_GET_INT - SIOCIWFIRSTPRIV] = priv_get_int,
-	[IOCTL_SET_ADDRESS - SIOCIWFIRSTPRIV] = NULL,
-	[IOCTL_GET_ADDRESS - SIOCIWFIRSTPRIV] = NULL,
-	[IOCTL_SET_STR - SIOCIWFIRSTPRIV] = NULL,
-	[IOCTL_GET_STR - SIOCIWFIRSTPRIV] = NULL,
-	[IOCTL_SET_KEY - SIOCIWFIRSTPRIV] = NULL,
-	[IOCTL_GET_KEY - SIOCIWFIRSTPRIV] = NULL,
-	[IOCTL_SET_STRUCT - SIOCIWFIRSTPRIV] = priv_set_struct,
-	[IOCTL_GET_STRUCT - SIOCIWFIRSTPRIV] = priv_get_struct,
-	[IOCTL_SET_STRUCT_FOR_EM - SIOCIWFIRSTPRIV] = priv_set_struct,
 	[IOCTL_SET_INTS - SIOCIWFIRSTPRIV] = priv_set_ints, // 执行 iwpriv wlan0 set_txpower 0 0 0 1时实际会调用到这个函数
 	[IOCTL_GET_INTS - SIOCIWFIRSTPRIV] = priv_get_ints,
-	[IOCTL_SET_STRING - SIOCIWFIRSTPRIV] = priv_set_string,
-	[IOCTL_GET_STRING - SIOCIWFIRSTPRIV] = priv_get_string,
 	[IOCTL_GET_DRIVER - SIOCIWFIRSTPRIV] = priv_set_driver,
 };
    当我们执行 iwpriv wlan0 set_txpower 0 0 0 1 时，实际会调用到 priv_set_ints 这个函数
@@ -170,56 +78,7 @@ _priv_set_ints(IN struct net_device *prNetDev,
 		if (copy_from_user(setting, prIwReqData->data.pointer, u4CmdLen))
 			return -EFAULT;
 #if !(CFG_SUPPORT_TX_POWER_BACK_OFF) // 支持关闭发送电源  我们有定义  因此这个不成立
-		prTxpwr = &prGlueInfo->rTxPwr;
-		if (setting[0] == 0 && prIwReqData->data.length == 4 /* argc num */) {
-			/* 0 (All networks), 1 (legacy STA), 2 (Hotspot AP), 3 (P2P), 4 (BT over Wi-Fi) */
-			if (setting[1] == 1 || setting[1] == 0) {
-				if (setting[2] == 0 || setting[2] == 1)
-					prTxpwr->c2GLegacyStaPwrOffset = setting[3];
-				if (setting[2] == 0 || setting[2] == 2)
-					prTxpwr->c5GLegacyStaPwrOffset = setting[3];
-			}
-			if (setting[1] == 2 || setting[1] == 0) {
-				if (setting[2] == 0 || setting[2] == 1)
-					prTxpwr->c2GHotspotPwrOffset = setting[3];
-				if (setting[2] == 0 || setting[2] == 2)
-					prTxpwr->c5GHotspotPwrOffset = setting[3];
-			}
-			if (setting[1] == 3 || setting[1] == 0) {
-				if (setting[2] == 0 || setting[2] == 1)
-					prTxpwr->c2GP2pPwrOffset = setting[3];
-				if (setting[2] == 0 || setting[2] == 2)
-					prTxpwr->c5GP2pPwrOffset = setting[3];
-			}
-			if (setting[1] == 4 || setting[1] == 0) {
-				if (setting[2] == 0 || setting[2] == 1)
-					prTxpwr->c2GBowPwrOffset = setting[3];
-				if (setting[2] == 0 || setting[2] == 2)
-					prTxpwr->c5GBowPwrOffset = setting[3];
-			}
-		} else if (setting[0] == 1 && prIwReqData->data.length == 2) {
-			prTxpwr->ucConcurrencePolicy = setting[1];
-		} else if (setting[0] == 2 && prIwReqData->data.length == 3) {
-			if (setting[1] == 0) {
-				for (i = 0; i < 14; i++)
-					prTxpwr->acTxPwrLimit2G[i] = setting[2];
-			} else if (setting[1] <= 14)
-				prTxpwr->acTxPwrLimit2G[setting[1] - 1] = setting[2];
-		} else if (setting[0] == 3 && prIwReqData->data.length == 3) {
-			if (setting[1] == 0) {
-				for (i = 0; i < 4; i++)
-					prTxpwr->acTxPwrLimit5G[i] = setting[2];
-			} else if (setting[1] <= 4)
-				prTxpwr->acTxPwrLimit5G[setting[1] - 1] = setting[2];
-		} else if (setting[0] == 4 && prIwReqData->data.length == 2) {
-			if (setting[1] == 0)
-				wlanDefTxPowerCfg(prGlueInfo->prAdapter);
-			rStatus = kalIoctl(prGlueInfo,
-					   wlanoidSetTxPower,
-					   prTxpwr,
-					   sizeof(SET_TXPWR_CTRL_T), TRUE, FALSE, FALSE, FALSE, &u4BufLen);
-		} else
-			return -EFAULT;
+    我们的不跑这里，删除这段代码了
 #else
 
 #if 0
